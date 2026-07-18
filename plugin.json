@@ -1,0 +1,10 @@
+{
+  "id": "com.rivestudy.chat-setting",
+  "name": "Chat Settings Plugin",
+  "description": "Configure Chat Settings (Align sent messages to the right and show channel unread counts).",
+  "version": "1.0.0",
+  "min_server_version": "7.8.0",
+  "webapp": {
+    "bundle_path": "webapp/dist/main.js"
+  }
+}

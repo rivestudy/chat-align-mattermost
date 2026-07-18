@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+webapp/node_modules/
+
+# Production build outputs
+dist/
+webapp/dist/
+*.tar.gz
+
+# IDE and OS files
+.DS_Store
+.vscode/
+.idea/
+Thumbs.db

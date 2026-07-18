@@ -1,0 +1,696 @@
+/* Align menu styling */
+.chat-align-menu-container {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.15), 0 0 1px 0 rgba(0, 0, 0, 0.1);
+    min-width: 250px;
+    width: max-content;
+    max-width: 340px;
+    padding: 8px;
+    font-family: 'Open Sans', 'Inter', sans-serif;
+    color: #3d3c40;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dark mode theme variables alignment if Mattermost theme changes */
+.theme--dark .chat-align-menu-container {
+    background: rgba(30, 30, 35, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #e5e5e7;
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5), 0 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.chat-align-menu-header {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 8px 12px;
+    color: #8a888c;
+}
+
+.theme--dark .chat-align-menu-header {
+    color: #9f9da2;
+}
+
+.chat-align-menu-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+    user-select: none;
+}
+
+.chat-align-menu-item:hover {
+    background: rgba(0, 0, 0, 0.05);
+    transform: translateY(-1px);
+}
+
+.theme--dark .chat-align-menu-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.chat-align-menu-item:active {
+    transform: translateY(0);
+}
+
+.chat-align-menu-item .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    opacity: 0.7;
+    width: 16px;
+    height: 16px;
+}
+
+.chat-align-menu-item.active {
+    color: #1e3a8a; /* Indigo-900 */
+    background: rgba(30, 58, 138, 0.08);
+}
+
+.theme--dark .chat-align-menu-item.active {
+    color: #60a5fa; /* Blue-400 */
+    background: rgba(96, 165, 250, 0.12);
+}
+
+.chat-align-menu-item .checkmark {
+    margin-left: auto;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+.theme--dark .chat-align-menu-item .checkmark {
+    color: #60a5fa;
+}
+
+/* Post alignment layout rules - targeting native Mattermost current--user class */
+.chat-align-right-enabled .current--user,
+.post--self-align-right {
+    text-align: right !important;
+}
+
+.chat-align-right-enabled .current--user .post__content,
+.post--self-align-right .post__content,
+.chat-align-right-enabled .current--user [class*="post__content"],
+.post--self-align-right [class*="post__content"] {
+    display: flex !important;
+    flex-direction: row-reverse !important;
+    padding-right: 16px !important;
+    padding-left: 0px !important;
+    justify-content: flex-start !important;
+}
+
+.chat-align-right-enabled .current--user .post__img,
+.post--self-align-right .post__img,
+.chat-align-right-enabled .current--user [class*="post__img"],
+.post--self-align-right [class*="post__img"] {
+    margin-right: 0 !important;
+    margin-left: 7px !important;
+    padding-left: 0px !important;
+}
+
+/* Make sure the post content container grows to fill the remaining width */
+.chat-align-right-enabled .current--user .post__content > div:not(.post__img),
+.post--self-align-right .post__content > div:not(.post__img) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    flex-grow: 1 !important;
+    width: calc(100% - 60px) !important; /* Force to take full remaining width */
+}
+
+/* Align post header in a row-reverse layout for right-aligned posts in split layout (username on right, datetime on its left) */
+.chat-align-right-enabled .current--user:not(.same--user) .post__header,
+.post--self-align-right:not(.same--user) .post__header {
+    display: flex !important;
+    flex-direction: row-reverse !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: auto !important;
+    margin-bottom: 4px !important;
+    padding: 0 !important;
+}
+
+.chat-align-right-enabled .current--user:not(.same--user) .post__header .col,
+.post--self-align-right:not(.same--user) .post__header .col {
+    float: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    flex-grow: 0 !important;
+    flex: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+.chat-align-right-enabled .current--user:not(.same--user) .post__header .col__name,
+.post--self-align-right:not(.same--user) .post__header .col__name {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* Add spacing to the left of the username (since datetime is on its left side) */
+.chat-align-right-enabled .current--user:not(.same--user) .post__header .col:not(.col__name),
+.post--self-align-right:not(.same--user) .post__header .col:not(.col__name) {
+    margin-right: 8px !important;
+    margin-left: 0 !important;
+}
+
+/* Move the hover popup actions menu / reply count container in split mode */
+.chat-align-right-enabled .current--user .post-menu,
+.post--self-align-right .post-menu,
+.chat-align-right-enabled .current--user [class*="post-menu"],
+.post--self-align-right [class*="post-menu"] {
+    right: auto !important;
+    left: 16px !important;
+    order: unset !important;
+    margin-right: auto !important;
+    margin-left: 0 !important;
+}
+
+/* On hover, move the actions capsule next to the bubble/avatar on the right */
+.chat-align-right-enabled .current--user:hover .post-menu,
+.post--self-align-right:hover .post-menu,
+.chat-align-right-enabled .current--user:hover [class*="post-menu"],
+.post--self-align-right:hover [class*="post-menu"] {
+    right: 60px !important;
+    left: auto !important;
+    margin-right: 0 !important;
+    margin-left: auto !important;
+}
+
+/* Ensure username, timestamp, and profile image are hidden for consecutive posts, but keep the header container at 0 height so hover menus render */
+.chat-align-right-enabled .current--user.same--user .col__name,
+.post--self-align-right.same--user .col__name,
+.chat-align-right-enabled .current--user.same--user .post__time,
+.post--self-align-right.same--user .post__time,
+.chat-align-right-enabled .current--user.same--user .post__permalink,
+.post--self-align-right.same--user .post__permalink,
+.chat-align-right-enabled .current--user.same--user .post__img,
+.post--self-align-right.same--user .post__img {
+    display: none !important;
+}
+
+.chat-align-right-enabled .current--user.same--user .post__header,
+.post--self-align-right.same--user .post__header {
+    display: block !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+}
+
+/* Shift consecutive messages to the left to align with the first message (offsetting the hidden avatar) */
+.chat-align-right-enabled .current--user.same--user .post__content > div:not(.post__img),
+.post--self-align-right.same--user .post__content > div:not(.post__img) {
+    margin-right: 60px !important;
+}
+
+
+
+/* Align actual message container and text to the right edge */
+.chat-align-right-enabled .current--user .post__body,
+.post--self-align-right .post__body {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    width: 100% !important;
+}
+
+/* Ensure reply/comment previews (.post__link) are right-aligned and truncate with ellipsis instead of overflowing/hiding the label */
+.chat-align-right-enabled .current--user .post__link,
+.post--self-align-right .post__link {
+    align-self: stretch !important;
+    text-align: right !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    display: block !important;
+    margin-left: 10% !important; /* limit left edge to 10% from the left border */
+}
+
+.chat-align-right-enabled .current--user .post__link > span,
+.post--self-align-right .post__link > span {
+    display: inline !important;
+    white-space: nowrap !important;
+}
+
+/* Ensure AutoHeight container has 100% width and does not shrink */
+.chat-align-right-enabled .current--user .post__body .AutoHeight,
+.post--self-align-right .post__body .AutoHeight {
+    width: 100% !important;
+    display: block !important;
+}
+
+/* The wrapper inside AutoHeight hugs content and floats right */
+.chat-align-right-enabled .current--user .post__body .AutoHeight > div,
+.post--self-align-right .post__body .AutoHeight > div {
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    align-self: flex-end !important;
+    width: fit-content !important;
+    max-width: 80% !important;
+}
+
+/* Make the post message container and text wrapper inline-blocks so they wrap exactly to text width */
+.chat-align-right-enabled .current--user .post-message,
+.post--self-align-right .post-message,
+.chat-align-right-enabled .current--user .post-message__text-container,
+.post--self-align-right .post-message__text-container,
+.chat-align-right-enabled .current--user .post-message__text,
+.post--self-align-right .post-message__text {
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    align-self: flex-end !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    display: inline-block !important;
+    text-align: left !important;
+}
+
+/* Standard paragraphs stack but do not cause premature wrapping */
+.chat-align-right-enabled .current--user .post-message__text p,
+.post--self-align-right .post-message__text p {
+    display: block !important;
+    text-align: left !important;
+    margin: 0 0 6px 0 !important;
+    width: auto !important;
+    word-break: break-word !important;
+}
+
+.chat-align-right-enabled .current--user .post-message__text p:last-child,
+.post--self-align-right .post-message__text p:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* Handle lists and other formatting components */
+.chat-align-right-enabled .current--user .post-message__text span,
+.post--self-align-right .post-message__text span,
+.chat-align-right-enabled .current--user .post-message__text ul,
+.post--self-align-right .post-message__text ul,
+.chat-align-right-enabled .current--user .post-message__text ol,
+.post--self-align-right .post-message__text ol,
+.chat-align-right-enabled .current--user .post-message__text li,
+.post--self-align-right .post-message__text li {
+    text-align: left !important;
+    margin-left: 0 !important;
+    margin-right: auto !important;
+}
+
+/* Align reaction lists and acks to the right, and flip them (row-reverse) so they start from right and add reaction button sits on the left */
+.chat-align-right-enabled .current--user .post__body-reactions-acks,
+.post--self-align-right .post__body-reactions-acks {
+    display: flex !important;
+    justify-content: flex-end !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+}
+
+.chat-align-right-enabled .current--user .post-reaction-list,
+.chat-align-right-enabled .current--user .post-reactions,
+.post--self-align-right .post-reaction-list,
+.post--self-align-right .post-reactions {
+    display: flex !important;
+    flex-direction: row-reverse !important;
+    justify-content: flex-start !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+}
+
+.chat-align-right-enabled .current--user .post-reaction-list .post-reaction,
+.post--self-align-right .post-reaction-list .post-reaction {
+    margin-right: 0 !important;
+    margin-left: 8px !important;
+}
+
+/* Custom search modal styling */
+.chat-search-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20000;
+}
+
+.chat-search-modal-container {
+    width: 500px;
+    max-width: 90%;
+    max-height: 80vh;
+    background: rgba(30, 32, 38, 0.95);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    color: #e3e4e8;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.chat-search-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.chat-search-modal-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.chat-search-modal-close {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+}
+
+.chat-search-modal-close:hover {
+    color: #ffffff;
+}
+
+.chat-search-modal-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    flex-grow: 1;
+    max-height: calc(80vh - 60px);
+}
+
+.chat-search-input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-shrink: 0;
+}
+
+.chat-search-input-group input {
+    flex-grow: 1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+}
+
+.chat-search-input-group input:focus {
+    border-color: var(--button-bg, #4a7ce8);
+}
+
+.chat-search-input-group button {
+    background: var(--button-bg, #4a7ce8);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.chat-search-input-group button:hover {
+    background: var(--button-bg-88, rgba(74, 124, 232, 0.88));
+}
+
+.chat-search-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 0;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.chat-search-loading .spinner {
+    width: 24px;
+    height: 24px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-top-color: var(--button-bg, #4a7ce8);
+    border-radius: 50%;
+    animation: chat-spin 0.8s linear infinite;
+}
+
+@keyframes chat-spin {
+    to { transform: rotate(360deg); }
+}
+
+.chat-search-no-results {
+    text-align: center;
+    padding: 30px 0;
+    color: rgba(255, 255, 255, 0.6);
+    flex-shrink: 0;
+}
+
+.chat-search-results-list {
+    overflow-y: auto;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-right: 4px;
+}
+
+.chat-search-result-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.chat-search-result-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.result-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+.result-username {
+    font-weight: 600;
+    color: var(--link-color, #5d89ea);
+}
+
+.result-time {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.result-message {
+    font-size: 13px;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    word-break: break-word;
+    text-align: left;
+}
+
+.result-jump-btn {
+    align-self: flex-end;
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    color: rgba(255, 255, 255, 0.7);
+    padding: 4px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.result-jump-btn:hover {
+    background: var(--button-bg, #4a7ce8);
+    border-color: var(--button-bg, #4a7ce8);
+    color: #ffffff;
+}
+
+.result-channel-name {
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.08);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.chat-align-menu-subheader {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 10px 12px 4px 12px;
+    color: #8a888c;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    margin-top: 8px;
+}
+
+.theme--dark .chat-align-menu-subheader {
+    color: #9f9da2;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Display hover timestamp on the left (standard layout position) for current user consecutive posts in split mode */
+.chat-align-right-enabled .current--user.same--user:hover .post__time,
+.post--self-align-right.same--user:hover .post__time,
+.chat-align-right-enabled .current--user.same--user:hover .post__permalink,
+.post--self-align-right.same--user:hover .post__permalink {
+    display: inline-block !important;
+    position: absolute !important;
+    left: 16px !important;
+    right: auto !important;
+    pointer-events: none !important;
+}
+
+/* BUBBLE CHAT STYLES */
+.chat-bubbles-enabled .post-message {
+    padding: 8px 14px !important;
+    max-width: 82% !important;
+    word-break: break-word !important;
+    display: inline-block !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08) !important;
+    position: relative !important;
+    margin-top: 2px !important;
+    margin-bottom: 2px !important;
+}
+
+/* Outgoing bubbles (current user) in split mode (right-aligned) */
+.chat-bubbles-enabled .chat-align-right-enabled .current--user .post-message,
+.chat-bubbles-enabled .post--self-align-right .post-message {
+    background: rgba(var(--button-bg-rgb, 74, 124, 232), 0.16) !important;
+    border: 1px solid rgba(var(--button-bg-rgb, 74, 124, 232), 0.28) !important;
+    color: var(--center-channel-color, #e3e4e8) !important;
+    border-radius: 16px 16px 4px 16px !important;
+}
+
+/* Outgoing bubbles (current user) in standard layout (left-aligned) */
+.chat-bubbles-enabled :not(.chat-align-right-enabled) .current--user:not(.post--self-align-right) .post-message {
+    background: rgba(var(--button-bg-rgb, 74, 124, 232), 0.16) !important;
+    border: 1px solid rgba(var(--button-bg-rgb, 74, 124, 232), 0.28) !important;
+    color: var(--center-channel-color, #e3e4e8) !important;
+    border-radius: 16px 16px 16px 4px !important;
+}
+
+/* Incoming bubbles (other users) - always left-aligned */
+.chat-bubbles-enabled .post:not(.post--self-align-right):not(.current--user) .post-message {
+    background: var(--center-channel-color-08, rgba(227,228,232,0.08)) !important;
+    border: 1px solid var(--center-channel-color-12, rgba(227,228,232,0.12)) !important;
+    color: var(--center-channel-color, #e3e4e8) !important;
+    border-radius: 16px 16px 16px 4px !important;
+}
+
+/* Reposition thread vertical lines/bars in split layout for right-aligned user posts */
+.chat-align-right-enabled .current--user.post--comment .post__content::before,
+.post--self-align-right.post--comment .post__content::before {
+    left: auto !important;
+    right: 34px !important;
+    border-right: 2px solid var(--center-channel-color-16, rgba(63, 67, 80, 0.16)) !important;
+    border-left: none !important;
+}
+
+.chat-align-right-enabled .current--user.post--comment .post__content::after,
+.post--self-align-right.post--comment .post__content::after {
+    left: auto !important;
+    right: 34px !important;
+    border-right: 2px solid var(--center-channel-color-16, rgba(63, 67, 80, 0.16)) !important;
+    border-left: none !important;
+    border-bottom-right-radius: 4px !important;
+    border-bottom-left-radius: 0px !important;
+}
+
+/* Align Calls plugin post cards in split layout for right-aligned user posts */
+.chat-align-right-enabled .current--user [data-testid="call-thread"],
+.post--self-align-right [data-testid="call-thread"] {
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Make parent AutoHeight container fit content width when it contains a call thread card */
+.chat-align-right-enabled .current--user .post__body .AutoHeight > div:has([data-testid="call-thread"]),
+.post--self-align-right .post__body .AutoHeight > div:has([data-testid="call-thread"]) {
+    width: 80% !important;
+    max-width: 480px !important;
+}
+
+/* Ensure the flex containers inside the Calls card take full width of the card container and align right */
+.chat-align-right-enabled .current--user [data-testid="call-thread"] [class*="SubMain-"],
+.post--self-align-right [data-testid="call-thread"] [class*="SubMain-"] {
+    width: 100% !important;
+    align-items: flex-end !important;
+}
+
+.chat-align-right-enabled .current--user [data-testid="call-thread"] [class*="Left-"],
+.post--self-align-right [data-testid="call-thread"] [class*="Left-"] {
+    justify-content: flex-end !important;
+    width: 100% !important;
+}
+
+.chat-align-right-enabled .current--user [data-testid="call-thread"] [class*="MessageWrapper-"],
+.post--self-align-right [data-testid="call-thread"] [class*="MessageWrapper-"] {
+    text-align: right !important;
+    align-items: flex-end !important;
+}
+
+/* Hide empty post message bubbles (e.g. image-only posts) */
+.chat-bubbles-enabled .post-message.post-message--empty {
+    display: none !important;
+}
+
+/* Reposition comment vertical line on the post body in split layout for right-aligned user posts */
+.chat-align-right-enabled .current--user.post--comment,
+.post--self-align-right.post--comment {
+    border-left: none !important;
+}
+
+.chat-align-right-enabled .current--user.post--comment .post__body,
+.post--self-align-right.post--comment .post__body {
+    border-left: none !important;
+    border-right: 3px solid var(--button-bg, #4a7ce8) !important;
+    padding-left: 0 !important;
+    padding-right: 12px !important;
+}
+
+/* Also shift header and reply label left by 12px in comment posts to align with the message body/vertical line */
+.chat-align-right-enabled .current--user.post--comment .post__header,
+.post--self-align-right.post--comment .post__header,
+.chat-align-right-enabled .current--user.post--comment .post__link,
+.post--self-align-right.post--comment .post__link {
+    padding-right: 12px !important;
+}
+
+/* Float reply count button to the left in split layout for right-aligned user posts */
+.chat-align-right-enabled .current--user .post-menu__item--wide,
+.post--self-align-right .post-menu__item--wide {
+    float: left !important;
+}
+
+
