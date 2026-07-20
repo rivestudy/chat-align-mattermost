@@ -1,10 +1,51 @@
 {
   "id": "com.rivestudy.chat-setting",
-  "name": "Chat Settings Plugin",
-  "description": "Configure Chat Settings (Align sent messages to the right and show channel unread counts).",
-  "version": "1.0.0",
+  "name": "Chat Settings & Enhancements Plugin",
+  "description": "Configure Chat Settings (Split Layout alignment, Message Forwarder, Attachment Downloader, and Autolink Domains).",
+  "version": "1.2.0",
   "min_server_version": "7.8.0",
+  "server": {
+    "executables": {
+      "linux-amd64": "server/dist/plugin-linux-amd64",
+      "darwin-amd64": "server/dist/plugin-darwin-amd64",
+      "windows-amd64": "server/dist/plugin-windows-amd64.exe"
+    }
+  },
   "webapp": {
     "bundle_path": "webapp/dist/main.js"
+  },
+  "settings_schema": {
+    "header": "Configure the Unified Chat Settings plugin features. Turn individual enhancements on or off.",
+    "footer": "Saved configuration applies immediately to active sessions.",
+    "settings": [
+      {
+        "key": "EnableChatAlign",
+        "displayName": "Enable Chat Alignment and Bubble Styles",
+        "type": "bool",
+        "helpText": "Allows users to choose right-side split layout and bubbled message style.",
+        "default": true
+      },
+      {
+        "key": "EnableForwarder",
+        "displayName": "Enable Message Forwarding",
+        "type": "bool",
+        "helpText": "Allows users to forward single or multiple messages and attachments to other channels and users.",
+        "default": true
+      },
+      {
+        "key": "EnableDownloader",
+        "displayName": "Enable Attachment Downloader",
+        "type": "bool",
+        "helpText": "Provides one-click options to download post file attachments (individually or bundled in a single ZIP).",
+        "default": true
+      },
+      {
+        "key": "EnableAutolink",
+        "displayName": "Enable Autolink Domains",
+        "type": "bool",
+        "helpText": "Automatically converts bare domain URLs (e.g. google.com) in chat messages to clickable markdown links.",
+        "default": true
+      }
+    ]
   }
 }
