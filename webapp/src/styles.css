@@ -581,6 +581,12 @@
     margin-bottom: 2px !important;
 }
 
+/* Ensure collapsed message bubbles in bubble mode do not stretch downwards beyond their visible text content */
+.chat-bubbles-enabled .post-message.post-message--collapsed {
+    max-height: 660px !important;
+    overflow: hidden !important;
+}
+
 /* Outgoing bubbles (current user) in split mode (right-aligned) */
 .chat-bubbles-enabled .chat-align-right-enabled .current--user .post-message,
 .chat-bubbles-enabled .post--self-align-right .post-message {
