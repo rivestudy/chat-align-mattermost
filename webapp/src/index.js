@@ -9,6 +9,8 @@ import settingIconImg from '../asset/setting.png';
 import AlignmentMenu from './components/AlignmentMenu';
 import SearchModal from './components/SearchModal';
 import ForwardModal from './components/ForwardModal';
+import PollModal from './components/PollModal';
+import PollPost from './components/PollPost';
 
 // Import settings store
 import { settings } from './settings';
@@ -26,15 +28,20 @@ import {
 import { autolinkMessage } from './utils/autolink';
 
 let openForwardModalFn = null;
+let openPollModalFn = null;
 
 // Connected root component wrapper that manages modals dynamically
 function PluginRoot({ store }) {
     const [forwardState, setForwardState] = React.useState({ show: false, postId: '' });
+    const [showPollModal, setShowPollModal] = React.useState(false);
     const [enableChatAlign, setEnableChatAlign] = React.useState(true);
 
     React.useEffect(() => {
         openForwardModalFn = (postId) => {
             setForwardState({ show: true, postId });
+        };
+        openPollModalFn = () => {
+            setShowPollModal(true);
         };
 
         const updateSettings = () => {
@@ -48,6 +55,7 @@ function PluginRoot({ store }) {
 
         return () => {
             openForwardModalFn = null;
+            openPollModalFn = null;
             unsubscribe();
         };
     }, [store]);
@@ -63,6 +71,12 @@ function PluginRoot({ store }) {
                     onClose={() => setForwardState({ show: false, postId: '' })}
                 />
             )}
+            {showPollModal && (
+                <PollModal
+                    store={store}
+                    onClose={() => setShowPollModal(false)}
+                />
+            )}
         </>
     );
 }
@@ -71,6 +85,9 @@ class Plugin {
     initialize(registry, store) {
         // Register Root Component
         registry.registerRootComponent(() => <PluginRoot store={store} />);
+
+        // Register custom post type renderer for polls
+        registry.registerPostTypeComponent('custom_poll', (props) => <PollPost {...props} store={store} />);
 
         // Register message formatting hook (Combines Chat Align formatting and Autolink bare domains)
         registry.registerMessageWillFormatHook((post, message) => {
@@ -159,6 +176,35 @@ class Plugin {
             },
             "Chat Search",
             "Search for text across all channels and direct messages"
+        );
+
+        // ----------------------------------------------------
+        // 1b. HEADER BUTTON - POLL CREATOR
+        // ----------------------------------------------------
+
+        const pollIcon = (
+            <span className="chat-poll-header-button" style={{ display: 'flex', alignItems: 'center', cursor: 'pointer', padding: '0 4px' }}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--center-channel-color, #ffffff)' }}>
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                    <line x1="8" y1="12" x2="16" y2="12" />
+                    <line x1="12" y1="8" x2="12" y2="16" />
+                </svg>
+            </span>
+        );
+
+        registry.registerChannelHeaderButtonAction(
+            pollIcon,
+            () => {
+                const state = store.getState();
+                const pluginSettings = state.entities?.plugins?.siteConfig?.PluginSettings?.Plugins?.['com.rivestudy.chat-setting'] || {};
+                if (pluginSettings.EnablePoll !== false) {
+                    if (openPollModalFn) {
+                        openPollModalFn();
+                    }
+                }
+            },
+            "Create Poll",
+            "Create a poll with single or multiple choice voting"
         );
 
         // ----------------------------------------------------

@@ -45,5 +45,35 @@ func (p *Plugin) ServeHTTP(c *plugin.Context, w http.ResponseWriter, r *http.Req
 		return
 	}
 
+	// 3. Route: POST /poll/create (Create Poll)
+	if r.Method == http.MethodPost && r.URL.Path == "/poll/create" {
+		if !config.EnablePoll {
+			http.Error(w, "Poll is disabled in System settings", http.StatusForbidden)
+			return
+		}
+		p.handlePollCreate(w, r)
+		return
+	}
+
+	// 4. Route: POST /poll/vote (Cast Vote)
+	if r.Method == http.MethodPost && r.URL.Path == "/poll/vote" {
+		if !config.EnablePoll {
+			http.Error(w, "Poll is disabled in System settings", http.StatusForbidden)
+			return
+		}
+		p.handlePollVote(w, r)
+		return
+	}
+
+	// 5. Route: POST /poll/custom (Record custom answer)
+	if r.Method == http.MethodPost && r.URL.Path == "/poll/custom" {
+		if !config.EnablePoll {
+			http.Error(w, "Poll is disabled in System settings", http.StatusForbidden)
+			return
+		}
+		p.handlePollCustom(w, r)
+		return
+	}
+
 	http.NotFound(w, r)
 }

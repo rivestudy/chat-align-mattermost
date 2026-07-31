@@ -45,6 +45,13 @@
         "type": "bool",
         "helpText": "Automatically converts bare domain URLs (e.g. google.com) in chat messages to clickable markdown links.",
         "default": true
+      },
+      {
+        "key": "EnablePoll",
+        "displayName": "Enable Poll Creator",
+        "type": "bool",
+        "helpText": "Allows users to create polls with single or multiple choice voting directly in channels.",
+        "default": true
       }
     ]
   }

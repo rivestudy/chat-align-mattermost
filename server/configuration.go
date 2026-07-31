@@ -5,10 +5,11 @@ import (
 )
 
 type Configuration struct {
-	EnableChatAlign  bool `json:"EnableChatAlign"`
-	EnableForwarder  bool `json:"EnableForwarder"`
-	EnableDownloader bool `json:"EnableDownloader"`
-	EnableAutolink   bool `json:"EnableAutolink"`
+	EnableChatAlign   bool `json:"EnableChatAlign"`
+	EnableForwarder   bool `json:"EnableForwarder"`
+	EnableDownloader  bool `json:"EnableDownloader"`
+	EnableAutolink    bool `json:"EnableAutolink"`
+	EnablePoll        bool `json:"EnablePoll"`
 }
 
 func (p *Plugin) OnConfigurationChange() error {
@@ -29,10 +30,11 @@ func (p *Plugin) getConfiguration() *Configuration {
 
 	if p.configuration == nil {
 		return &Configuration{
-			EnableChatAlign:  true,
-			EnableForwarder:  true,
-			EnableDownloader: true,
-			EnableAutolink:   true,
+			EnableChatAlign:   true,
+			EnableForwarder:   true,
+			EnableDownloader:  true,
+			EnableAutolink:    true,
+			EnablePoll:        true,
 		}
 	}
 
